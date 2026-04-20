@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Penne Classico | Authentic Kaldereta Pasta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff8fd;
+      color: #1e1a1a;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3deda;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cb4c46;
+      border-radius: 10px;
+    }
+
+    .header {
+      background: #3c0000;
+      color: #fff2ef;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid #670010;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+    
+    .header-search {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 60px;
+      padding: 0.4rem 0.6rem 0.4rem 1rem;
+      gap: 0.5rem;
+      min-width: 240px;
+      flex: 1;
+      max-width: 380px;
+      margin: 0 0.8rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+      border: 1px solid rgba(203,76,70,0.3);
+    }
+    .header-search:focus-within {
+      box-shadow: 0 0 0 3px rgba(203,76,70,0.3);
+      border-color: #cb4c46;
+    }
+    .header-search i.fa-search {
+      color: #cb4c46;
+      font-size: 0.95rem;
+    }
+    .header-search input {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      width: 100%;
+      outline: none;
+      color: #1e1a1a;
+      font-weight: 500;
+    }
+    .header-search input::placeholder {
+      color: #aa8a82;
+      font-weight: 400;
+      font-style: italic;
+    }
+    .clear-search {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #b97a6e;
+      font-size: 1rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .clear-search.visible {
+      display: flex;
+    }
+    .clear-search:hover {
+      background: #f3deda;
+      color: #960018;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #ffece8;
+      transition: 0.2s;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a.active-nav {
+      color: #ff8478;
+    }
+    .cart-icon {
+      background: #670010;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      color: white;
+    }
+    .cart-icon i {
+      font-size: 1.2rem;
+      color: #ff8478;
+    }
+    .cart-count {
+      background: #ff8478;
+      color: #3c0000;
+      border-radius: 30px;
+      padding: 0.1rem 0.55rem;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .view {
+      transition: opacity 0.2s ease;
+    }
+    .hidden-view {
+      display: none;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    section {
+      scroll-margin-top: 85px;
+    }
+
+    /* ========== HOMEPAGE DISTINCT BACKGROUND (subtle pasta-inspired pattern) ========== */
+    #homeView {
+      background: radial-gradient(circle at 10% 20%, rgba(255, 245, 240, 0.5) 0%, rgba(255, 248, 245, 0.9) 100%),
+                  repeating-linear-gradient(45deg, rgba(203, 76, 70, 0.03) 0px, rgba(203, 76, 70, 0.03) 2px, 
+                  rgba(255, 215, 200, 0.02) 2px, rgba(255, 215, 200, 0.02) 10px);
+      border-radius: 0;
+      position: relative;
+    }
+    /* subtle floating 'pasta' decoration using pseudo-element */
+    #homeView::before {
+      content: "🍝";
+      font-size: 160px;
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.04;
+      pointer-events: none;
+      font-family: 'Segoe UI', system-ui;
+      transform: rotate(-10deg);
+      z-index: 0;
+    }
+    #homeView::after {
+      content: "🍅";
+      font-size: 110px;
+      position: absolute;
+      top: 80px;
+      left: 20px;
+      opacity: 0.035;
+      pointer-events: none;
+      font-family: 'Segoe UI', system-ui;
+      z-index: 0;
+    }
+    /* make hero and features sit above the background */
+    .hero-modern, .features-grid {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-primary, .btn-outline {
+      background: #cb4c46;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #960018;
+      transform: scale(1.02);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #cb4c46;
+      color: #cb4c46;
+    }
+    .btn-outline:hover {
+      background: #cb4c46;
+      color: white;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70%;
+      height: 4px;
+      background: #ff8478;
+      border-radius: 4px;
+    }
+
+    .hero-modern {
+      background: linear-gradient(125deg, #fff2ef 0%, #ffe3de 100%);
+      border-radius: 2.5rem;
+      padding: 4rem 2rem;
+      margin-bottom: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      justify-content: space-between;
+      border: 1px solid #ffd9d2;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-content .badge {
+      background: #cb4c461a;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #cb4c46;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3c0000, #960018);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+    .stat span {
+      font-size: 1.8rem;
+      color: #cb4c46;
+      display: block;
+      font-weight: 800;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 2rem;
+      box-shadow: 0 25px 35px -15px rgba(0,0,0,0.2);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: white;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(60,0,0,0.05);
+      transition: all 0.3s ease;
+      border: 1px solid #ffe0d9;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .product-card:hover {
+      box-shadow: 0 25px 40px rgba(150,0,24,0.1);
+      border-color: #ff8478;
+      transform: translateY(-5px);
+    }
+    .product-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-info {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-title {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #3c0000;
+    }
+    .product-price {
+      font-weight: 700;
+      color: #cb4c46;
+      margin: 0.3rem 0 0.2rem;
+      font-size: 1.5rem;
+    }
+    .product-stock {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #fff0ec;
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      color: #670010;
+      margin-bottom: 0.7rem;
+    }
+    .product-stock.low {
+      background: #ffe1da;
+      color: #cb4c46;
+    }
+    .product-desc {
+      font-size: 0.85rem;
+      color: #7a4c42;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+    .card-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: auto;
+    }
+    .btn-detail {
+      background: #f4e2dd;
+      color: #670010;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      flex: 1;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-to-cart {
+      background: #670010;
+      border: none;
+      color: white;
+      padding: 0.7rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-to-cart.disabled {
+      background: #bda8a3;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    .add-to-cart:hover:not(.disabled) {
+      background: #cb4c46;
+    }
+
+    .detail-modern-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      border: 1px solid #ffe2db;
+      box-shadow: 0 25px 45px -12px rgba(60,0,0,0.15);
+    }
+    .detail-image-box {
+      flex: 1;
+      text-align: center;
+      background: #fffbf9;
+      border-radius: 2rem;
+      padding: 1.5rem;
+    }
+    .detail-image-box img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 2rem;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .detail-info-box {
+      flex: 1.4;
+    }
+    .detail-badge {
+      display: inline-block;
+      background: #fff0ec;
+      color: #cb4c46;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+    .detail-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #3c0000;
+      margin-bottom: 0.5rem;
+    }
+    .detail-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #cb4c46;
+      margin: 0.5rem 0 0.75rem;
+    }
+    .stock-status-modern {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 1rem 0;
+      background: #fef6f3;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      width: fit-content;
+    }
+    .stock-badge {
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .stock-badge.in-stock { color: #2c6e2c; background: #e3f5e3; padding: 0.2rem 0.8rem; border-radius: 30px; }
+    .stock-badge.low-stock { color: #cb4c46; background: #ffe1da; padding: 0.2rem 0.8rem; border-radius: 30px; }
+    .stock-badge.out-stock { color: #8f5e54; background: #f0e2de; padding: 0.2rem 0.8rem; border-radius: 30px; }
+    .detail-desc {
+      color: #4a2a22;
+      line-height: 1.6;
+      margin: 1.2rem 0;
+      font-size: 1rem;
+    }
+    .ingredients-section {
+      background: #fffaf8;
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border-left: 5px solid #cb4c46;
+    }
+    .ingredients-title {
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #3c0000;
+    }
+    .ingredient-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .ingredient-chip {
+      background: white;
+      border: 1px solid #ffd9d2;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #670010;
+    }
+    .quantity-modern {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.8rem 0 1.5rem;
+      background: #f9efeb;
+      padding: 0.3rem 0.8rem;
+      border-radius: 60px;
+      width: fit-content;
+    }
+    .qty-modern-btn {
+      background: white;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: 0.2s;
+      color: #cb4c46;
+    }
+    .qty-modern-btn:hover {
+      background: #cb4c46;
+      color: white;
+    }
+    .qty-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      min-width: 40px;
+      text-align: center;
+    }
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .faq-accordion {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      border: 1px solid #ffded6;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.03);
+    }
+    .faq-item {
+      border-bottom: 1px solid #ffe0d9;
+      transition: all 0.2s;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0.5rem 1.2rem 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #3c0000;
+      transition: 0.2s;
+      gap: 1rem;
+    }
+    .faq-question:hover {
+      color: #cb4c46;
+    }
+    .faq-question-text {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-question-text i {
+      color: #cb4c46;
+      font-size: 1.2rem;
+      width: 24px;
+    }
+    .faq-icon-toggle {
+      font-size: 1.2rem;
+      transition: transform 0.25s ease;
+      color: #cb4c46;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+      padding: 0 0.5rem;
+      background: #fffcf9;
+      border-radius: 0 0 1rem 1rem;
+    }
+    .faq-answer.show-answer {
+      max-height: 400px;
+      padding-bottom: 1.2rem;
+      padding-top: 0.2rem;
+    }
+    .faq-answer-inner {
+      color: #4a2a22;
+      line-height: 1.55;
+      font-size: 0.92rem;
+      padding-right: 0.5rem;
+    }
+    .faq-answer-inner i {
+      color: #cb4c46;
+      margin-right: 6px;
+    }
+
+    /* ========== ENHANCED CONTACT SECTION ========== */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(60, 0, 0, 0.2);
+      border: 1px solid #ffe0d9;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .contact-info {
+      flex: 1.2;
+      background: linear-gradient(135deg, #3c0000 0%, #6e0e1a 100%);
+      padding: 2.8rem 2.5rem;
+      color: white;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(2px);
+    }
+    .contact-info::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 10% 30%, rgba(255,132,120,0.08) 2%, transparent 2.5%);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .contact-info h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .contact-info h3 i {
+      background: #ffb4a8;
+      color: #3c0000;
+      padding: 0.5rem;
+      border-radius: 60px;
+      font-size: 1.3rem;
+    }
+    .contact-info > p {
+      opacity: 0.85;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      border-left: 3px solid #ff8478;
+      padding-left: 1rem;
+    }
+    .info-details {
+      margin: 2rem 0 2rem 0;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      transition: transform 0.2s;
+    }
+    .info-item i {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,240,0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      color: #ffb4a8;
+    }
+    .info-item:hover i {
+      background: #cb4c46;
+      color: white;
+      transform: scale(1.02);
+    }
+    .contact-social-block {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,220,210,0.3);
+    }
+    .contact-social-block span {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+    .social-icons-group {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-icon-custom {
+      background: rgba(255,255,245,0.12);
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      color: #ffcfc6;
+      font-size: 1.3rem;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .social-icon-custom:hover {
+      background: #cb4c46;
+      color: white;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .contact-form-wrapper {
+      flex: 1.8;
+      padding: 2.8rem 2.5rem;
+      background: #ffffff;
+    }
+    .contact-form-wrapper h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #3c0000;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .contact-form-wrapper h3 i {
+      color: #cb4c46;
+      font-size: 1.7rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .form-group i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #cb4c46;
+      font-size: 1rem;
+      transition: 0.2s;
+      z-index: 2;
+    }
+    .contact-form-wrapper input, 
+    .contact-form-wrapper textarea {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 2.8rem;
+      border-radius: 1.5rem;
+      border: 1px solid #ffe0d9;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      background: #fefaf8;
+      transition: all 0.2s;
+    }
+    .contact-form-wrapper input:focus, 
+    .contact-form-wrapper textarea:focus {
+      outline: none;
+      border-color: #cb4c46;
+      box-shadow: 0 0 0 3px rgba(203,76,70,0.2);
+      background: white;
+    }
+    .contact-form-wrapper textarea {
+      resize: vertical;
+      padding-top: 0.9rem;
+    }
+    .contact-form-wrapper .btn-primary {
+      width: 100%;
+      justify-content: center;
+      background: #670010;
+      padding: 1rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+    .contact-form-wrapper .btn-primary:hover {
+      background: #cb4c46;
+    }
+    @media (max-width: 850px) {
+      .contact-info, .contact-form-wrapper { padding: 2rem 1.5rem; }
+      .contact-info h3 { font-size: 1.6rem; }
+    }
+
+    .about-social {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      border-top: 1px solid #ffded6;
+      padding-top: 1.5rem;
+    }
+    .social-icon-link {
+      background: #fff0ec;
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      color: #cb4c46;
+      font-size: 1.3rem;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .social-icon-link:hover {
+      background: #cb4c46;
+      color: white;
+      transform: translateY(-3px);
+    }
+    .about-social span {
+      font-weight: 600;
+      color: #3c0000;
+    }
+    .about-wrapper {
+      background: linear-gradient(145deg, #fff7f4 0%, #fff1ed 100%);
+      border-radius: 2.5rem;
+      padding: 0.25rem;
+      box-shadow: 0 25px 35px -12px rgba(60,0,0,0.15);
+    }
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+      background: white;
+      border-radius: 2rem;
+      padding: 2.5rem;
+      border: 1px solid #ffe2db;
+    }
+    .about-text {
+      flex: 1.2;
+    }
+    .about-badge {
+      display: inline-block;
+      background: #fff0ec;
+      color: #cb4c46;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+    }
+    .about-text h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #3c0000;
+      margin-bottom: 1rem;
+    }
+    .about-highlight {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .about-highlight span {
+      background: #fff4f1;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #670010;
+    }
+    .about-image img {
+      width: 100%;
+      border-radius: 2rem;
+      box-shadow: 0 25px 35px -15px rgba(60,0,0,0.25);
+    }
+    .orders-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #ffded6;
+      padding-bottom: 1rem;
+    }
+    .order-tabs {
+      display: flex;
+      gap: 0.8rem;
+      background: #fff0ec;
+      padding: 0.5rem;
+      border-radius: 60px;
+    }
+    .order-tab {
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+    .order-tab.active-tab {
+      background: #cb4c46;
+      color: white;
+    }
+    .order-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      box-shadow: 0 12px 28px rgba(60,0,0,0.05);
+      margin-bottom: 1.5rem;
+      border: 1px solid #ffe2db;
+    }
+    .footer-modern {
+      background: #1f0c0a;
+      color: #e4cbc4;
+      margin-top: 3rem;
+      border-top: 4px solid #cb4c46;
+    }
+    .footer-content {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 3rem 2rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+    .footer-col h4 {
+      color: #ffb4a8;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 0.7rem;
+    }
+    .footer-col ul li a {
+      color: #e4cbc4;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(255,200,190,0.15);
+      font-size: 0.75rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      max-width: 550px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      border-top: 6px solid #cb4c46;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #ffe0d9;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #670010;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 1100;
+      pointer-events: none;
+    }
+    @media (max-width: 850px) {
+      .hero-content h1 { font-size: 2rem; }
+      .container { padding: 2rem 1rem; }
+      .contact-info { border-radius: 2rem 2rem 0 0; }
+      .nav-container { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+      .header-search { order: 3; flex-basis: 80%; max-width: 100%; margin: 0.5rem 0 0; }
+      .nav-links { order: 2; }
+      .detail-modern-card { padding: 1.5rem; }
+      .detail-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="nav-container">
+    <div class="logo"><img src="logo.png" alt="Penne Classico Logo"></div>
+    <div class="header-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="globalSearchInput" placeholder="🔍 Search by name or ingredient... (beef, cheese, squid ink)">
+      <button id="clearSearchBtn" class="clear-search"><i class="fas fa-times-circle"></i></button>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" data-view="home">Home</a>
+      <a class="nav-link" data-view="shop">Shop</a>
+      <a class="nav-link" data-view="about">About</a>
+      <a class="nav-link" data-view="faq">FAQ</a>
+      <a class="nav-link" data-view="contact">Contact</a>
+      <a class="nav-link" data-view="orders">Orders</a>
+      <div class="cart-icon" id="cartIcon"><i class="fas fa-bag-shopping"></i><span class="cart-count" id="cartCount">0</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div id="homeView" class="view container">
+    <div class="hero-modern"><div class="hero-content"><div class="badge"><i class="fas fa-fire"></i> NEW FUSION KITCHEN</div><h1>PENNE ALLA KALDERETA</h1><p><i style="color: rgb(108, 106, 106);">"Where Italian pasta meets Filipino Kaldereta"</i></p><div class="hero-stats"><div class="stat"><span>5000+</span> Happy Foodies</div><div class="stat"><span>100%</span> Natural</div><div class="stat"><span>⭐ 4.9</span> Rating</div></div><button class="btn-primary" id="homeShopBtn"><i class="fas fa-utensils"></i> Shop Now</button></div><div class="hero-image"><img src="logo.png" alt="Penne Kaldereta bowl"></div></div>
+
+
+
+    
+    <div class="features-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2rem; margin:3rem 0;"><div class="feature-card" style="background:white; padding:2rem; border-radius:2rem; text-align:center; border:1px solid #ffe2db;"><i class="fas fa-clock" style="font-size:2.5rem; color:#cb4c46;"></i><h3>5-Min Magic</h3><p>Ready in minutes, tastes like slow-cooked for hours.</p></div><div class="feature-card" style="background:white; padding:2rem; border-radius:2rem; text-align:center; border:1px solid #ffe2db;"><i class="fas fa-leaf" style="font-size:2.5rem; color:#cb4c46;"></i><h3>Clean Ingredients</h3><p>No artificial preservatives, real meat & spices.</p></div><div class="feature-card" style="background:white; padding:2rem; border-radius:2rem; text-align:center; border:1px solid #ffe2db;"><i class="fas fa-truck" style="font-size:2.5rem; color:#cb4c46;"></i><h3>Nationwide Shipping</h3><p>Freshly sealed, delivered to your doorstep.</p></div></div>
+
+  </div>
+
+  <div id="shopView" class="view hidden-view container"><h2 class="section-title">✦ Our Signature Kaldereta Pasta</h2><div id="productsGrid" class="products-grid"></div></div>
+  <div id="productDetailView" class="view hidden-view container"></div>
+  
+  <div id="aboutView" class="view hidden-view container">
+    <div class="about-wrapper"><div class="about-grid"><div class="about-text"><div class="about-badge"><i class="fas fa-heart"></i> Italian-Filipino Fusion</div><h3>Bring home the perfect fusion of Italian comfort and Filipino flavor</h3><p><strong>Penne alla Kaldereta</strong> features al dente penne pasta generously coated in a rich, savory kaldereta-inspired tomato sauce. Slow-cooked with tender meat, vegetables, and a blend of spices.</p><p>Whether you’re craving a quick meal or planning to share with family, this dish is crafted to give you a delicious, ready-to-enjoy experience.</p><div class="about-highlight"><span><i class="fas fa-clock"></i> Ready in 3 mins</span><span><i class="fas fa-leaf"></i> All-natural ingredients</span><span><i class="fas fa-fire"></i> No preservatives</span></div>
+
+    </div><div class="about-image"><img src="logo.png" alt="Penne Kaldereta dish"></div></div></div>
+  </div>
+
+  <div id="faqView" class="view hidden-view container">
+    <h2 class="section-title">✦ Frequently Asked Questions</h2>
+    <div class="faq-accordion" id="faqAccordionContainer"></div>
+  </div>
+
+  <div id="contactView" class="view hidden-view container">
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3><i class="fas fa-store"></i> Penne Classico</h3>
+        <p>Authentic Kaldereta Pasta — crafted with passion, served with love. We're here to bring bold fusion flavors right to your kitchen.</p>
+        <div class="info-details">
+          <div class="info-item"><i class="fas fa-map-pin"></i> <span>Bagtas, Cavite, Philippines</span></div>
+          <div class="info-item"><i class="fas fa-phone-alt"></i> <span>+639651178229</span></div>
+          <div class="info-item"><i class="fas fa-envelope"></i> <span>penneallakaldera@gmail.com</span></div>
+        </div>
+        <div class="contact-social-block">
+          <span><i class="fas fa-share-alt"></i> Savor the conversation</span>
+          <div class="social-icons-group">
+            <a href="https://www.facebook.com/profile.php?id=61569270661653" target="_blank" class="social-icon-custom"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/penneallakaldera?igsh=am01azQ0bTJiMnJ0&utm_source=ig_contact_invite&fbclid=IwY2xjawRSe7NleHRuA2FlbQIxMABicmlkETFqQnEwUVI4WkdxNHB3d2tOc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHtTF2-0gNP_uGBFKUT-IaT-m4o2EczR6oU-GWLS4TWdo-a1LVCYy_jTY4PkI_aem_5VrVGmYAT1yn_j_KhBifCg" target="_blank" class="social-icon-custom"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@penneallakaldereta?_r=1&_t=ZS-95eqsCBpeDs&fbclid=IwY2xjawRSe7dleHRuA2FlbQIxMABicmlkETFqQnEwUVI4WkdxNHB3d2tOc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHlCdYQ4yiYLS_A1s1AIHrNYo6JI6A5-dagBzRHH3gLcQFAZH1knQ8Fi44AUf_aem_VKK9IUcJHzvfM2_k-sqXsA" target="_blank" class="social-icon-custom"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrapper">
+        <h3><i class="fas fa-paper-plane"></i> Send us a message</h3>
+        <div class="form-group"><i class="fas fa-user"></i><input type="text" id="contactName" placeholder="Your full name"></div>
+        <div class="form-group"><i class="fas fa-envelope"></i><input type="email" id="contactEmail" placeholder="Email address"></div>
+        <div class="form-group"><i class="fas fa-comment"></i><textarea rows="3" id="contactMsg" placeholder="Tell us about your cravings..."></textarea></div>
+        <button id="sendContactBtn" class="btn-primary"><i class="fas fa-heart"></i> Send message</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ordersView" class="view hidden-view container"><div class="orders-header"><h2><i class="fas fa-truck-fast"></i> My Orders</h2><div class="order-tabs" id="orderTabs"><button class="order-tab active-tab" data-filter="all">All</button><button class="order-tab" data-filter="pending">Pending</button><button class="order-tab" data-filter="delivered">Delivered</button></div></div><div id="ordersListContainer" class="orders-list"></div></div>
+</main>
+
+<footer class="footer-modern"><div class="footer-content"><div class="footer-col"><h4>Penne Classico</h4><p>Authentic Kaldereta pasta fusion. Ready-to-eat in minutes.</p></div><div class="footer-col"><h4>Quick links</h4><ul><li><a class="footer-nav-link" data-view="home">Home</a></li><li><a class="footer-nav-link" data-view="shop">Shop</a></li><li><a class="footer-nav-link" data-view="orders">Track Orders</a></li></ul></div><div class="footer-col"><h4>Contact</h4><ul><li><i class="fas fa-phone-alt"></i> +639651178229</li><li><i class="fas fa-envelope"></i> penneallakaldera@gmail.com</li></ul></div></div><div class="footer-bottom"><i class="fas fa-heart"></i> © 2026 Penne Classico — Authentic Kaldereta Pasta. All rights reserved.</div></footer>
+
+<div id="cartModal" class="modal"><div class="modal-content"><div style="display:flex; justify-content:space-between; border-bottom:1px solid #ffded6; padding-bottom:1rem;"><h3><i class="fas fa-bag-shopping"></i> Your cart</h3><span id="closeModalBtn" style="font-size:1.8rem; cursor:pointer;">&times;</span></div><div id="cartItemsList" style="max-height:350px; overflow:auto; margin:1rem 0;"></div><div id="cartTotalModal" style="font-size:1.3rem; font-weight:800; text-align:right; margin:1rem 0;"></div><button id="checkoutConfirmBtn" class="btn-primary" style="width:100%; background:#960018;">Place order ✓</button><div id="viewOrdersFromCartBtn" style="background:#f4e2dd; text-align:center; margin-top:1rem; padding:0.7rem; border-radius:2rem; cursor:pointer;"><i class="fas fa-list-ul"></i> View my orders</div></div></div>
+<div id="toastMsg" class="toast">✨ Added to cart</div>
+
+<script>
+  let PRODUCTS = [
+    { id:1, name:"Rossa Pasta", price:169, image:"Classic Penne Kaldereta.jpg", desc:"Classic kaldereta with tender beef chunks, potatoes & carrots in rich tomato-liver sauce.", fullDesc:"Our signature Rossa Pasta captures the soul of Filipino kaldereta with al dente penne. Hearty beef and savory tomato-liver richness.", ingredients:"Penne pasta, beef chunks, diced potatoes, carrots, bell pepper, onion, garlic, tomato sauce, liver spread, olive oil, parmesan", stock: 100 },
+    { id:2, name:"Baked Formaggiana", price:179, image:"Cheesy Penne Kaldereta.jpg", desc:"Creamy three-cheese baked kaldereta: mozzarella, parmesan & cheddar.", fullDesc:"Indulge in ultimate baked pasta with layers of mozzarella, cheddar and parmesan. Creamy, cheesy, irresistible.", ingredients:"Penne pasta, beef chunks, tomato sauce, onion, garlic, bell peppers, potatoes, carrots, mozzarella, parmesan, olive oil", stock: 100 },
+    { id:3, name:"Black Polpetta Pasta", price:189, image:"Black Penne Kaldereta.jpg", desc:"Striking squid-ink pasta with juicy kaldereta meatballs.", fullDesc:"A showstopper: jet-black squid ink penne paired with tender kaldereta-style meatballs. Bold and unforgettable.", ingredients:"Penne pasta, ground beef, black squid ink, breadcrumbs, egg, garlic, onion, tomato sauce, olive oil, parmesan", stock: 100 }
+  ];
+  
+  function loadProductStocks() { const saved = localStorage.getItem('penne_product_stocks'); if(saved) { const stockMap = JSON.parse(saved); PRODUCTS.forEach(p => { if(stockMap[p.id] !== undefined) p.stock = stockMap[p.id]; }); } else { saveProductStocks(); } }
+  function saveProductStocks() { const stockMap = {}; PRODUCTS.forEach(p => { stockMap[p.id] = p.stock; }); localStorage.setItem('penne_product_stocks', JSON.stringify(stockMap)); }
+  function reduceStockFromCart(cartItems) { cartItems.forEach(item => { const prod = PRODUCTS.find(p => p.id === item.id); if(prod) { prod.stock = Math.max(0, prod.stock - item.quantity); } }); saveProductStocks(); if(!document.getElementById('shopView').classList.contains('hidden-view')) renderShopGridWithFilter(); if(!document.getElementById('productDetailView').classList.contains('hidden-view') && window._currentDetailId) showProductDetail(window._currentDetailId); }
+  
+  let cart = [], orders = [], currentFilter = "all", currentSearchTerm = "";
+  function loadOrders() { const s = localStorage.getItem('penne_orders_v2'); orders = s ? JSON.parse(s) : []; }
+  function saveOrders() { localStorage.setItem('penne_orders_v2', JSON.stringify(orders)); }
+  function updateCartBadge() { document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.quantity,0); }
+  function showToast(msg, bg="#670010") { let t = document.getElementById('toastMsg'); t.style.backgroundColor = bg; t.innerText = msg; t.style.opacity = "1"; setTimeout(()=>t.style.opacity="0",2000); }
+  function getAvailableStock(productId) { const prod = PRODUCTS.find(p => p.id === productId); return prod ? prod.stock : 0; }
+  function addToCart(id, qty=1) { let p = PRODUCTS.find(p=>p.id===id); if(!p) return false; const currentCartQty = cart.find(i=>i.id===id)?.quantity || 0; if(currentCartQty + qty > p.stock) { showToast(`⚠️ Only ${p.stock} left!`, "#960018"); return false; } let existing = cart.find(i=>i.id===id); if(existing) existing.quantity += qty; else cart.push({id:p.id, name:p.name, price:p.price, quantity:qty, image:p.image}); updateCartBadge(); renderCartModal(); showToast(`Added ${p.name}`); return true; }
+  function updateCartQty(id, delta) { let idx = cart.findIndex(i=>i.id===id); if(idx===-1) return; let prod = PRODUCTS.find(p=>p.id===id); let newQty = cart[idx].quantity+delta; if(newQty <= 0) cart.splice(idx,1); else { if(newQty > prod.stock) { showToast(`Only ${prod.stock} available`); return; } cart[idx].quantity = newQty; } updateCartBadge(); renderCartModal(); }
+  function removeCartItem(id) { cart = cart.filter(i=>i.id!==id); updateCartBadge(); renderCartModal(); }
+  function renderCartModal() { let container = document.getElementById('cartItemsList'), totalSpan = document.getElementById('cartTotalModal'); if(!container) return; if(cart.length===0) { container.innerHTML = '<div style="text-align:center;padding:2rem;"><i class="fas fa-shopping-bag"></i> Your cart is empty.</div>'; totalSpan.innerText = 'Total: ₱0.00'; return; } let html='', total=0; cart.forEach(i=>{ let subtotal = i.price*i.quantity; total+=subtotal; html+=`<div class="cart-item"><img src="${i.image}" style="width:55px;height:55px;border-radius:12px;"><div style="flex:2;margin-left:12px;"><strong>${i.name}</strong><div>₱${i.price}</div></div><div><button class="cart-qty-btn" data-id="${i.id}" data-delta="-1">−</button><span style="margin:0 8px;">${i.quantity}</span><button class="cart-qty-btn" data-id="${i.id}" data-delta="1">+</button><button class="cart-qty-btn" data-id="${i.id}" data-remove="true">🗑️</button></div></div>`; }); container.innerHTML = html; totalSpan.innerText = `Total: ₱${total.toFixed(2)}`; document.querySelectorAll('.cart-qty-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ let id = parseInt(btn.dataset.id); if(btn.dataset.remove) removeCartItem(id); else if(btn.dataset.delta) updateCartQty(id, parseInt(btn.dataset.delta)); }); }); }
+  function placeOrder() { if(cart.length===0) { showToast("Cart empty", "#960018"); return; } for(let item of cart) { const prod = PRODUCTS.find(p=>p.id===item.id); if(!prod || prod.stock < item.quantity) { showToast(`Insufficient stock for ${prod?.name}`, "#960018"); return; } } let total = cart.reduce((s,i)=>s+(i.price*i.quantity),0); let newOrder = { id: 'PNC-'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*1000), date: new Date().toLocaleString(), items: cart.map(i=>({...i})), total, status:"pending" }; orders.unshift(newOrder); saveOrders(); reduceStockFromCart(cart); cart = []; updateCartBadge(); renderCartModal(); closeCartModal(); showToast("🎉 Order placed! Stock updated.", "#670010"); if(!document.getElementById('ordersView').classList.contains('hidden-view')) renderOrdersUI(currentFilter); if(!document.getElementById('shopView').classList.contains('hidden-view')) renderShopGridWithFilter(); }
+  function renderOrdersUI(filter) { let cont = document.getElementById('ordersListContainer'); if(!cont) return; let filtered = orders.filter(o=> filter==='all'?true: o.status===filter); if(filtered.length===0) { cont.innerHTML = `<div class="empty-orders" style="text-align:center; padding:3rem;"><i class="fas fa-receipt"></i><h3>No ${filter} orders</h3><button class="shop-now-empty-btn" id="emptyShopBtn">Shop now</button></div>`; document.getElementById('emptyShopBtn')?.addEventListener('click',()=>{ showView('shop'); }); return; } let html=''; filtered.forEach(o=>{ let itemsHtml=''; o.items.forEach(it=>{ itemsHtml+=`<div style="display:flex; gap:1rem; align-items:center; padding:0.8rem 0; border-bottom:1px solid #f7e4df;"><img src="${it.image}" style="width:60px; border-radius:1rem;"><div><strong>${it.name}</strong><div>₱${it.price} x ${it.quantity}</div></div><div style="margin-left:auto;">₱${(it.price*it.quantity).toFixed(2)}</div></div>`; }); html+=`<div class="order-card"><div style="display:flex; justify-content:space-between;"><div><span style="background:#fff3ef; padding:0.2rem 1rem; border-radius:40px;">${o.id}</span><div style="font-size:0.8rem;">${o.date}</div></div><span>${o.status==='delivered'?'✅ Delivered':'⏳ Pending'}</span></div>${itemsHtml}<div style="text-align:right; font-weight:800;">₱${o.total.toFixed(2)}</div><button class="btn-reorder" data-id="${o.id}" style="background:#f4e2dd; border:none; padding:0.5rem 1rem; border-radius:2rem; cursor:pointer;"><i class="fas fa-redo-alt"></i> Reorder</button></div>`; }); cont.innerHTML = html; document.querySelectorAll('.btn-reorder').forEach(btn=>{ btn.addEventListener('click',()=>{ let order = orders.find(o=>o.id===btn.dataset.id); if(order){ for(let it of order.items){ let prodStock = getAvailableStock(it.id); let existingCartQty = cart.find(c=>c.id===it.id)?.quantity || 0; if(existingCartQty + it.quantity > prodStock) { showToast(`Cannot reorder ${it.name}: stock insufficient`, "#960018"); return; } } order.items.forEach(it=>{ let exist = cart.find(c=>c.id===it.id); exist ? exist.quantity+=it.quantity : cart.push({...it}); }); updateCartBadge(); renderCartModal(); showToast("Items added to cart","#670010"); openCartModal(); } }); }); }
+  function filterProductsBySearch(term) { if(!term.trim()) return PRODUCTS; const lowerTerm = term.toLowerCase(); return PRODUCTS.filter(p => p.name.toLowerCase().includes(lowerTerm) || p.desc.toLowerCase().includes(lowerTerm) || p.fullDesc.toLowerCase().includes(lowerTerm) || p.ingredients.toLowerCase().includes(lowerTerm)); }
+  function renderShopGridWithFilter() { const grid = document.getElementById('productsGrid'); if(!grid) return; const filtered = filterProductsBySearch(currentSearchTerm); if(filtered.length===0) { grid.innerHTML = `<div class="no-search-results"><i class="fas fa-search"></i><h3>No pasta found</h3><p>Try "beef", "mozzarella", "squid ink"</p><button class="btn-outline" id="clearSearchEmptyBtn">Clear search</button></div>`; document.getElementById('clearSearchEmptyBtn')?.addEventListener('click',()=>{ document.getElementById('globalSearchInput').value = ''; handleSearchInput(); }); return; } let html=''; filtered.forEach(p=>{ const stockClass = p.stock <= 10 ? 'low' : ''; html+=`<div class="product-card"><img class="product-img" src="${p.image}"><div class="product-info"><div class="product-title">${p.name}</div><div class="product-price">₱${p.price}</div><div class="product-stock ${stockClass}"><i class="fas fa-boxes"></i> Stock: ${p.stock} left</div><div class="product-desc">${p.desc.substring(0,100)}...</div><div class="card-actions"><button class="btn-detail" data-id="${p.id}"><i class="fas fa-eye"></i> Details</button><button class="add-to-cart ${p.stock===0 ? 'disabled' : ''}" data-id="${p.id}" ${p.stock===0 ? 'disabled' : ''}><i class="fas fa-cart-plus"></i> Add</button></div></div></div>`; }); grid.innerHTML = html; document.querySelectorAll('.btn-detail').forEach(btn=>{ btn.addEventListener('click',()=>{ showProductDetail(parseInt(btn.dataset.id)); }); }); document.querySelectorAll('.add-to-cart').forEach(btn=>{ btn.addEventListener('click',()=>{ if(btn.classList.contains('disabled')) return; addToCart(parseInt(btn.dataset.id),1); }); }); }
+  function handleSearchInput() { const input = document.getElementById('globalSearchInput'); currentSearchTerm = input.value; const clearBtn = document.getElementById('clearSearchBtn'); if(currentSearchTerm.length>0) clearBtn.classList.add('visible'); else clearBtn.classList.remove('visible'); if(!document.getElementById('shopView').classList.contains('hidden-view')) renderShopGridWithFilter(); }
+  function clearSearch() { document.getElementById('globalSearchInput').value = ''; handleSearchInput(); }
+  function showView(viewId) { document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden-view')); document.getElementById(`${viewId}View`).classList.remove('hidden-view'); document.querySelectorAll('.nav-link, .footer-nav-link').forEach(link=>link.classList.remove('active-nav')); document.querySelectorAll(`.nav-link[data-view="${viewId}"], .footer-nav-link[data-view="${viewId}"]`).forEach(link=>link.classList.add('active-nav')); if(viewId === 'orders') renderOrdersUI(currentFilter); if(viewId === 'shop') renderShopGridWithFilter(); }
+  
+  function showProductDetail(productId) {
+    window._currentDetailId = productId;
+    let prod = PRODUCTS.find(p=>p.id===productId);
+    let detailView = document.getElementById('productDetailView');
+    const stockLeft = prod.stock;
+    let stockStatusClass = stockLeft > 10 ? 'in-stock' : (stockLeft > 0 ? 'low-stock' : 'out-stock');
+    let stockStatusText = stockLeft > 10 ? `✓ In stock (${stockLeft} available)` : (stockLeft > 0 ? `⚠️ Low stock: ${stockLeft} left` : `❌ Out of stock`);
+    const ingredientList = prod.ingredients.split(',').map(ing => ing.trim());
+    let ingredientsHtml = `<div class="ingredient-chips">${ingredientList.map(ing => `<span class="ingredient-chip">${ing}</span>`).join('')}</div>`;
+    detailView.innerHTML = `
+      <div class="detail-modern-card">
+        <div class="detail-image-box"><img src="${prod.image}" alt="${prod.name}"></div>
+        <div class="detail-info-box">
+          <div class="detail-badge"><i class="fas fa-utensils"></i> Signature Recipe</div>
+          <h1 class="detail-title">${prod.name}</h1>
+          <div class="detail-price">₱${prod.price}</div>
+          <div class="stock-status-modern"><span class="stock-badge ${stockStatusClass}"><i class="fas fa-box"></i> ${stockStatusText}</span></div>
+          <p class="detail-desc">${prod.fullDesc}</p>
+          <div class="ingredients-section"><div class="ingredients-title"><i class="fas fa-mortar-pestle"></i> Artisanal Ingredients</div>${ingredientsHtml}</div>
+          <div class="quantity-modern"><button class="qty-modern-btn" id="detailMinus">−</button><span id="detailQty" class="qty-number">1</span><button class="qty-modern-btn" id="detailPlus">+</button></div>
+          <div class="detail-actions"><button id="detailAddToCart" class="btn-primary" ${stockLeft===0 ? 'disabled style="opacity:0.5;"' : ''}><i class="fas fa-cart-plus"></i> Add to Cart</button><button id="backToShopBtn" class="btn-outline"><i class="fas fa-arrow-left"></i> Back to Shop</button></div>
+        </div>
+      </div>`;
+    let qty=1;
+    const maxStock = stockLeft;
+    const updateQtyDisplay = () => { document.getElementById('detailQty').innerText = qty; };
+    document.getElementById('detailMinus')?.addEventListener('click',()=>{ if(qty>1) qty--; updateQtyDisplay(); });
+    document.getElementById('detailPlus')?.addEventListener('click',()=>{ if(qty < maxStock) qty++; updateQtyDisplay(); });
+    document.getElementById('detailAddToCart')?.addEventListener('click',()=>{ if(maxStock===0) { showToast("Out of stock", "#960018"); return; } addToCart(prod.id, qty); });
+    document.getElementById('backToShopBtn')?.addEventListener('click',()=>{ showView('shop'); });
+    showView('productDetail');
+  }
+  
+  let cartModal = document.getElementById('cartModal'); function openCartModal() { renderCartModal(); cartModal.style.display='flex'; } function closeCartModal() { cartModal.style.display='none'; }
+  function initOrderTabs() { document.querySelectorAll('.order-tab').forEach(tab=>{ tab.addEventListener('click',()=>{ document.querySelectorAll('.order-tab').forEach(t=>t.classList.remove('active-tab')); tab.classList.add('active-tab'); currentFilter = tab.dataset.filter; renderOrdersUI(currentFilter); }); }); }
+  function buildFaqAccordion() {
+    const faqs = [
+      { q: "What is Penne Kaldereta?", a: "Penne Kaldereta is a premium fusion dish that combines the rich, savory flavors of traditional Filipino kaldereta with Italian penne pasta. It is a ready-to-eat meal designed to deliver both convenience and a unique culinary experience." },
+      { q: "Where is Penne Kaldereta available?", a: "Penne Kaldereta is based in Trece Martires City, Cavite, Philippines and is available through our e-commerce platform. We cater to both local customers and selected international markets." },
+      { q: "Do you offer delivery?", a: "Yes, we offer delivery services within the Philippines. Customers can conveniently place their orders through our website, and shipping options may vary depending on the location." },
+      { q: "Is Penne Kaldereta freshly made?", a: "Yes, all Penne Kaldereta products are freshly prepared using high-quality ingredients. Each bottle is carefully cooked and sealed to maintain its freshness, flavor, and food safety standards." },
+      { q: "How should I store and reheat Penne Kaldereta?", a: "Keep refrigerated. Once opened, consume within 3 days. Reheat in microwave for 1-2 minutes or in a pan over medium heat until hot. Do not freeze for best texture." }
+    ];
+    const container = document.getElementById('faqAccordionContainer');
+    if(!container) return;
+    let html = '';
+    faqs.forEach((item, idx) => {
+      html += `<div class="faq-item" data-faq-idx="${idx}"><div class="faq-question"><div class="faq-question-text"><i class="fas fa-question-circle"></i><span>${item.q}</span></div><i class="fas fa-chevron-down faq-icon-toggle"></i></div><div class="faq-answer"><div class="faq-answer-inner"><i class="fas fa-info-circle"></i> ${item.a}</div></div></div>`;
+    });
+    container.innerHTML = html;
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const questionDiv = item.querySelector('.faq-question');
+      const answerDiv = item.querySelector('.faq-answer');
+      const icon = item.querySelector('.faq-icon-toggle');
+      questionDiv.addEventListener('click', () => {
+        const isOpen = answerDiv.classList.contains('show-answer');
+        if(isOpen) { answerDiv.classList.remove('show-answer'); icon.style.transform = 'rotate(0deg)'; }
+        else { answerDiv.classList.add('show-answer'); icon.style.transform = 'rotate(180deg)'; }
+      });
+    });
+  }
+  function setupNavigation() { document.querySelectorAll('.nav-link, .footer-nav-link').forEach(link=>{ link.addEventListener('click',(e)=>{ e.preventDefault(); let view = link.dataset.view; if(view) showView(view); }); }); document.getElementById('homeShopBtn')?.addEventListener('click',()=>showView('shop')); document.getElementById('cartIcon').addEventListener('click',openCartModal); document.getElementById('closeModalBtn').addEventListener('click',closeCartModal); document.getElementById('checkoutConfirmBtn').addEventListener('click',placeOrder); document.getElementById('viewOrdersFromCartBtn').addEventListener('click',()=>{ closeCartModal(); showView('orders'); }); window.addEventListener('click',(e)=>{ if(e.target===cartModal) closeCartModal(); }); document.getElementById('sendContactBtn')?.addEventListener('click',()=>{ let name=document.getElementById('contactName')?.value; if(name) alert(`Thank you ${name}, we'll reply soon!`); else alert("Please fill all fields"); }); document.getElementById('globalSearchInput').addEventListener('input', handleSearchInput); document.getElementById('clearSearchBtn').addEventListener('click', clearSearch); }
+  function init() { loadProductStocks(); loadOrders(); updateCartBadge(); initOrderTabs(); buildFaqAccordion(); setupNavigation(); showView('home'); }
+  init();
+</script>
+</body>
+</html>
